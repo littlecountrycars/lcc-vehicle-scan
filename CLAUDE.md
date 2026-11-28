@@ -28,6 +28,16 @@ Dylan is the product owner of Vehicle Scan.
 
 When the session belongs to someone other than Dylan, use a branch and a pull request even if git would allow a direct push.
 
+## Requests (how new features and fixes get decided)
+All requests live as GitHub issues on this repo (form: "Request a change"), so nothing is lost in texts or Teams.
+1. **Anyone asks** (Jonathan, Simon, Dylan). Their Claude files an issue with the request form: what, why, who asked, and **which sections need it**: Read codes, Check-In, Auction, Trade, or Whole app. Labels: `section: read codes`, `section: check-in`, `section: auction`, `section: trade`, `section: whole app`.
+2. **Claude recommends** in the issue: worth doing or not, what changes and in which files, risk, and how it will be tested. Build it into **only the sections that need it** (a mode file and `data-modes`/mode rules), not the whole app, unless it truly is shared. Money math (max bid, trade offer, red flags) or the recon process gets the `money math` label.
+3. **Email Dylan** (dylan@littlecountrycars.com) for every new request, from the requester's account. The email must stand on its own so he can decide without opening GitHub: for each request, what it is in plain words, who asked, which sections, Claude's recommendation (worth it, what changes, risk), whether it's money math and whether Jonathan already said yes, and the issue link for details. End with how to answer: reply "approve #N" / "decline #N" (or ask questions), or label it on GitHub.
+4. **Dylan decides.** He checks the sections, and for `money math` ticks "asked Jonathan and he said yes" (or asks him). Then he labels `approved` or `declined`, or replies to the email and the requester's Claude updates the issue from his reply.
+5. **Build, try, ship:** in the test copy first, Dylan tries it on the TEST icon, then it's copied here and the issue is closed with the commit.
+
+A Claude session that isn't Dylan's never builds an unapproved request into `main`; it files or updates the issue instead.
+
 **Test copy:** changes are tried first in littlecountrycars/lcc-vehicle-scan-test (https://littlecountrycars.github.io/lcc-vehicle-scan-test/, the TEST icon on the phone), then copied here with every file except `manifest.webmanifest`, the PNG icons, and the TEST sections of its README and CLAUDE.md. Same code; on the `-test/` address it keeps its own saved data (`lccVST.*`).
 
 ## How the app flows (since Nov 19, 2026)

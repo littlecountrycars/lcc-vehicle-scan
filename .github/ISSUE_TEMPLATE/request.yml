@@ -1,0 +1,50 @@
+name: Request a change
+description: Ask for a feature or fix in Vehicle Scan. Claude adds a recommendation; Dylan approves.
+title: "Request: "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want
+      description: Plain words. What should the app do, and why does it help?
+    validations:
+      required: true
+  - type: checkboxes
+    id: sections
+    attributes:
+      label: Which part of the app needs it
+      description: Only the parts that need it. Dylan checks this before building.
+      options:
+        - label: Read codes
+        - label: Check-In
+        - label: Auction
+        - label: Trade
+        - label: Whole app (shared engine or screens)
+  - type: checkboxes
+    id: money
+    attributes:
+      label: Money math
+      description: Changes to max bid, trade offer, red flags or the recon process need Jonathan's OK.
+      options:
+        - label: This touches money math or the recon process
+  - type: input
+    id: who
+    attributes:
+      label: Requested by
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Claude's recommendation (filled in by Claude)
+      description: Worth doing? What changes, which files, risk, test plan.
+  - type: checkboxes
+    id: dylan
+    attributes:
+      label: Dylan's checklist
+      options:
+        - label: Sections checked (only where it's needed)
+        - label: "Money math: asked Jonathan and he said yes (or it isn't money math)"
+        - label: Approved
+        - label: Tried on the TEST app
+        - label: Live
